@@ -1,0 +1,1870 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#03000d">
+<meta name="description" content="CYBER 2027: A futuristic New Year experience.">
+<title>CYBER 2027 | BEYOND REALITY</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@400;600;700&display=swap');
+
+:root {
+  --cyan:#00eaff;
+  --pink:#ff00d4;
+  --purple:#9b5cff;
+  --bg:#03000d;
+  --panel:#09051ee8;
+  --city-border:#00eaff55;
+  --city-glow:#00eaff22;
+  --city-win:#00eaff66;
+}
+
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:white;
+  font-family:Rajdhani,sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+  transition:background .5s;
+}
+
+body.matrix {
+  --cyan:#00ff55;
+  --pink:#00aa44;
+  --purple:#00ff99;
+  --bg:#000900;
+  --panel:#001408ed;
+  --city-border:#00ff5555;
+  --city-glow:#00ff5522;
+  --city-win:#00ff5566;
+}
+
+body.galaxy {
+  --cyan:#9a9cff;
+  --pink:#ff65bd;
+  --purple:#7654ff;
+  --bg:#08001c;
+  --panel:#130a30ed;
+  --city-border:#9a9cff55;
+  --city-glow:#9a9cff22;
+  --city-win:#9a9cff66;
+}
+
+body.neon {
+  --cyan:#ffef00;
+  --pink:#ff3900;
+  --purple:#ff00aa;
+  --bg:#100400;
+  --panel:#230c04ed;
+  --city-border:#ffef0055;
+  --city-glow:#ffef0022;
+  --city-win:#ffef0066;
+}
+
+#background {
+  position:fixed;
+  inset:0;
+  z-index:-5;
+  background:
+    radial-gradient(ellipse at 50% 70%,#36105c,transparent 65%),
+    linear-gradient(130deg,#02010b,#09051f,#02000a);
+}
+
+body.matrix #background {
+  background:radial-gradient(ellipse,#00351a,#000900 75%);
+}
+
+body.galaxy #background {
+  background:radial-gradient(ellipse at 50% 50%,#31105c,#08001c 75%);
+}
+
+body.neon #background {
+  background:radial-gradient(ellipse,#451000,#100400 75%);
+}
+
+canvas {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+#stars { z-index:-3; }
+#rain { z-index:-2; opacity:.55; }
+#fireworks { z-index:5; }
+#trail { z-index:6; }
+
+header {
+  position:relative;
+  z-index:8;
+  padding:16px 4%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  border-bottom:1px solid color-mix(in srgb,var(--cyan) 40%,transparent);
+  background:#050313aa;
+  backdrop-filter:blur(12px);
+}
+
+.logo {
+  font-family:Orbitron,sans-serif;
+  color:var(--cyan);
+  font-size:12px;
+  letter-spacing:3px;
+}
+
+.controls {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+}
+
+.ctrl {
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  background:#0b0920;
+  padding:9px 11px;
+  font:10px Orbitron,sans-serif;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.ctrl:hover {
+  background:var(--cyan);
+  color:black;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline:2px solid white;
+  outline-offset:3px;
+}
+
+main {
+  position:relative;
+  z-index:3;
+  text-align:center;
+  padding:55px 12px 30px;
+}
+
+.status {
+  font:11px Orbitron,sans-serif;
+  letter-spacing:4px;
+  color:var(--cyan);
+  text-shadow:0 0 15px var(--cyan);
+  animation:blink 2s infinite;
+}
+
+h1 {
+  font:800 clamp(25px,5vw,58px) Orbitron,sans-serif;
+  letter-spacing:3px;
+  text-shadow:0 0 15px var(--cyan),0 0 35px var(--cyan);
+  animation:glitch 4s infinite;
+}
+
+/* ORBITAL DISC SYSTEM */
+
+.yearbox {
+  position:relative;
+  display:inline-grid;
+  place-items:center;
+  isolation:isolate;
+  margin:18px 0;
+}
+
+.year {
+  position:relative;
+  z-index:3;
+  font:900 clamp(100px,23vw,220px)/1 Orbitron,sans-serif;
+  color:transparent;
+  background:linear-gradient(180deg,#fff,var(--cyan) 45%,var(--pink));
+  background-clip:text;
+  -webkit-background-clip:text;
+  filter:drop-shadow(0 0 25px var(--cyan));
+  animation:glow 2s infinite alternate;
+}
+
+.ring {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:145%;
+  height:34%;
+  border:1.5px solid var(--cyan);
+  border-radius:50%;
+  transform-origin:center;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb,var(--cyan) 9%,transparent),
+    transparent
+  );
+  box-shadow:
+    0 0 8px var(--cyan),
+    0 0 22px color-mix(in srgb,var(--cyan) 35%,transparent),
+    inset 0 0 12px color-mix(in srgb,var(--cyan) 15%,transparent);
+  pointer-events:none;
+  z-index:2;
+  animation:orbitClockwise 12s linear infinite;
+  will-change:transform;
+}
+
+.ring.two {
+  width:165%;
+  height:25%;
+  border:1.5px solid var(--pink);
+  background:linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb,var(--pink) 9%,transparent),
+    transparent
+  );
+  box-shadow:
+    0 0 8px var(--pink),
+    0 0 25px color-mix(in srgb,var(--pink) 35%,transparent),
+    inset 0 0 12px color-mix(in srgb,var(--pink) 15%,transparent);
+  animation:orbitCounterClockwise 17s linear infinite;
+}
+
+.ring::after {
+  content:"";
+  position:absolute;
+  width:8px;
+  height:8px;
+  top:50%;
+  left:12%;
+  transform:translateY(-50%);
+  border-radius:50%;
+  background:white;
+  box-shadow:
+    0 0 8px white,
+    0 0 18px var(--cyan),
+    0 0 28px var(--cyan);
+}
+
+.ring.two::after {
+  left:auto;
+  right:12%;
+  box-shadow:
+    0 0 8px white,
+    0 0 18px var(--pink),
+    0 0 28px var(--pink);
+}
+
+@keyframes orbitClockwise {
+  from { transform:translate(-50%,-50%) rotate(-20deg); }
+  to { transform:translate(-50%,-50%) rotate(340deg); }
+}
+
+@keyframes orbitCounterClockwise {
+  from { transform:translate(-50%,-50%) rotate(20deg); }
+  to { transform:translate(-50%,-50%) rotate(-340deg); }
+}
+
+/* MAIN CONTENT */
+
+.subtitle {
+  color:var(--cyan);
+  letter-spacing:3px;
+  font-size:13px;
+  margin:15px 0;
+}
+
+.quote {
+  font-size:clamp(19px,3vw,27px);
+  color:#f1dcff;
+  text-shadow:0 0 15px var(--purple);
+  max-width:650px;
+  margin:25px auto 8px;
+  min-height:40px;
+  transition:opacity .4s;
+}
+
+.author {
+  color:var(--purple);
+  letter-spacing:3px;
+  font-size:12px;
+}
+
+.actions {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:24px auto;
+}
+
+.action {
+  padding:13px 16px;
+  background:var(--panel);
+  color:var(--cyan);
+  border:1px solid var(--cyan);
+  font:10px Orbitron,sans-serif;
+  cursor:pointer;
+  box-shadow:0 0 12px #00eaff33;
+  transition:.3s;
+}
+
+.action:hover {
+  background:var(--cyan);
+  color:black;
+  box-shadow:0 0 30px var(--cyan);
+  transform:translateY(-3px);
+}
+
+.dashboard {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  width:min(750px,95%);
+  margin:35px auto;
+}
+
+.panel {
+  padding:16px 5px;
+  background:var(--panel);
+  border:1px solid var(--purple);
+  box-shadow:0 0 15px #8b00ff22;
+}
+
+.panel strong {
+  display:block;
+  color:var(--cyan);
+  font:clamp(15px,3vw,22px) Orbitron,sans-serif;
+}
+
+.panel span {
+  font-size:10px;
+  color:#aaa;
+  letter-spacing:2px;
+}
+
+/* GLOBAL VISITOR COUNTER */
+
+.visitor-counter {
+  grid-column:1/-1;
+  width:100%;
+  padding:20px;
+  background:var(--panel);
+  border:1px solid var(--cyan);
+  box-shadow:
+    0 0 18px color-mix(in srgb,var(--cyan) 20%,transparent),
+    inset 0 0 20px #00eaff0a;
+  position:relative;
+  overflow:hidden;
+}
+
+.visitor-counter::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:2px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    var(--cyan),
+    var(--pink),
+    transparent
+  );
+}
+
+.visitor-heading {
+  color:var(--cyan);
+  font:11px Orbitron,sans-serif;
+  letter-spacing:3px;
+}
+
+.visitor-number {
+  margin:14px 0 7px;
+  font:900 clamp(28px,7vw,43px) Orbitron,sans-serif;
+  color:white;
+  letter-spacing:4px;
+  text-shadow:0 0 12px var(--cyan),0 0 25px var(--cyan);
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+
+.visitor-caption {
+  color:#aaa;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+.visitor-status {
+  margin-top:12px;
+  color:var(--cyan);
+  font:9px Orbitron,sans-serif;
+  letter-spacing:2px;
+}
+
+/* WORLD CLOCKS */
+
+.world {
+  width:min(750px,95%);
+  margin:30px auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.worldbox {
+  background:var(--panel);
+  border:1px solid #8b52ff77;
+  padding:15px;
+}
+
+.worldbox strong {
+  display:block;
+  color:var(--cyan);
+  font:13px Orbitron,sans-serif;
+}
+
+.worldbox span {
+  font-size:21px;
+  letter-spacing:2px;
+}
+
+/* HOLOGRAPHIC EARTH */
+
+.globe-wrap {
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:250px;
+  margin:15px auto;
+}
+
+.globe {
+  width:175px;
+  height:175px;
+  border-radius:50%;
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(
+    circle at 30% 30%,
+    #7afaff,
+    #0752a2 45%,
+    #020522 80%
+  );
+  border:2px solid var(--cyan);
+  box-shadow:
+    0 0 20px var(--cyan),
+    inset -20px -10px 35px #000;
+  animation:earth 10s linear infinite;
+}
+
+.globe:before {
+  content:"";
+  position:absolute;
+  inset:-10%;
+  background:repeating-linear-gradient(
+    90deg,
+    transparent 0 30px,
+    #9cfaff55 31px 33px
+  );
+  border-radius:50%;
+  animation:spin 6s linear infinite;
+}
+
+.globe:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent 0 23px,
+    #ffffff22 24px 25px
+  );
+}
+
+.orbit {
+  position:absolute;
+  width:230px;
+  height:75px;
+  border:1px solid var(--pink);
+  border-radius:50%;
+  transform:rotate(-25deg);
+  box-shadow:0 0 12px var(--pink);
+}
+
+/* TERMINAL */
+
+.section {
+  position:relative;
+  z-index:3;
+  text-align:center;
+  padding:35px 12px;
+}
+
+.section h2 {
+  color:var(--cyan);
+  font:16px Orbitron,sans-serif;
+  letter-spacing:3px;
+}
+
+.terminal {
+  display:none;
+  width:min(650px,94%);
+  margin:25px auto;
+  text-align:left;
+  background:#020c0b;
+  border:1px solid var(--cyan);
+  box-shadow:0 0 25px #00eaff33;
+  padding:17px;
+}
+
+.terminal.open { display:block; }
+
+.termhead {
+  color:var(--cyan);
+  border-bottom:1px solid #00eaff55;
+  padding-bottom:12px;
+}
+
+#output {
+  height:175px;
+  overflow-y:auto;
+  white-space:pre-wrap;
+  color:#83ffb5;
+  font:12px/1.7 monospace;
+  padding:10px 0;
+}
+
+.termline {
+  display:flex;
+  gap:7px;
+}
+
+.termline span {
+  color:var(--cyan);
+  font:12px monospace;
+  align-self:center;
+}
+
+#command {
+  min-width:0;
+  flex:1;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid var(--cyan);
+  outline:none;
+  color:#fff;
+  padding:9px;
+  font-family:monospace;
+}
+
+.termline button {
+  background:#002d25;
+  color:#00ff99;
+  border:1px solid #00ff99;
+  padding:8px;
+  cursor:pointer;
+}
+
+/* FUTURISTIC CITY */
+
+#city {
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:23vh;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-around;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.building {
+  width:6%;
+  background:linear-gradient(90deg,#070c26,#172451,#070c26);
+  border:1px solid var(--city-border);
+  box-shadow:0 0 15px var(--city-glow);
+  transition:border-color .5s,box-shadow .5s;
+}
+
+.building-windows {
+  height:100%;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent 0 13px,
+    var(--city-win) 14px 16px
+  );
+}
+
+/* FOOTER AND UI */
+
+footer {
+  text-align:center;
+  padding:35px 10px;
+  color:#8e86b9;
+  font-size:11px;
+  letter-spacing:3px;
+  position:relative;
+  z-index:3;
+}
+
+.intro {
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#02000a;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:var(--cyan);
+  font:16px Orbitron,sans-serif;
+  letter-spacing:4px;
+  transition:opacity 1.4s;
+}
+
+.intro small {
+  font-size:10px;
+  margin:18px;
+}
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:30;
+  background:#08051f;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  padding:12px 20px;
+  font:11px Orbitron,sans-serif;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s;
+  text-align:center;
+  max-width:90%;
+}
+
+/* GENERAL ANIMATIONS */
+
+@keyframes spin {
+  from { transform:rotate(0deg); }
+  to { transform:rotate(360deg); }
+}
+
+@keyframes glow {
+  to { filter:drop-shadow(0 0 45px var(--pink)); }
+}
+
+@keyframes blink {
+  50% { opacity:.3; }
+}
+
+@keyframes glitch {
+  0%,94%,100% { transform:none; }
+  96% { transform:translateX(3px); }
+}
+
+@keyframes earth {
+  to { filter:hue-rotate(360deg); }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:500px) {
+  header { padding:12px 3%; }
+  .logo { font-size:9px; }
+  .ctrl { font-size:8px; padding:8px; }
+  main { padding-top:45px; }
+  .dashboard { gap:5px; }
+  .panel { padding:12px 2px; }
+  .worldbox span { font-size:17px; }
+  .ring { width:140%; height:32%; }
+  .ring.two { width:158%; height:24%; }
+  .visitor-counter { padding:16px 8px; }
+  .visitor-number { letter-spacing:2px; }
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="background" aria-hidden="true"></div>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="rain" aria-hidden="true"></canvas>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<canvas id="trail" aria-hidden="true"></canvas>
+
+<div class="intro" id="intro" aria-label="CYBER 2027 initializing">
+  CYBER 2027
+  <small>INITIALIZING NEURAL NETWORK...</small>
+</div>
+
+<header>
+  <div class="logo">⚡ CYBERNET // 2027</div>
+
+  <div class="controls">
+    <button class="ctrl" id="sound" type="button" aria-pressed="false">🔇 SOUND</button>
+    <button class="ctrl" id="rainbtn" type="button" aria-pressed="false">🌧️ RAIN</button>
+    <button class="ctrl" id="theme" type="button">🎨 THEME</button>
+    <button class="ctrl" id="fullscreen" type="button">⛶ FULLSCREEN</button>
+  </div>
+</header>
+
+<main>
+
+  <div class="status">
+    ✦ SYSTEM ONLINE // BEYOND REALITY ✦
+  </div>
+
+  <h1>HAPPY NEW YEAR</h1>
+
+  <div class="yearbox">
+    <div class="ring" aria-hidden="true"></div>
+    <div class="ring two" aria-hidden="true"></div>
+    <div class="year">2027</div>
+  </div>
+
+  <div class="subtitle">
+    NEW YEAR • NEW REALITY • NEW POSSIBILITIES
+  </div>
+
+  <div class="quote" id="quote">
+    "The future belongs to those who dare to create it."
+  </div>
+
+  <div class="author" id="author">
+    — THE NEXT GENERATION
+  </div>
+
+  <div class="actions">
+    <button class="action" type="button" id="fireworksBtn">🎆 FIREWORKS</button>
+    <button class="action" type="button" id="quoteBtn">✦ NEW QUOTE</button>
+    <button class="action" type="button" id="terminalBtn">⌨ TERMINAL</button>
+    <button class="action" type="button" id="exploreBtn">🚀 EXPLORE</button>
+  </div>
+
+  <div class="dashboard">
+
+    <div class="panel">
+      <strong id="clock">00:00:00</strong>
+      <span>KOLKATA TIME</span>
+    </div>
+
+    <div class="panel">
+      <strong id="date">01 JAN</strong>
+      <span>DATE</span>
+    </div>
+
+    <div class="panel">
+      <strong id="countdown">365</strong>
+      <span id="countdownLabel">DAYS TO 2028</span>
+    </div>
+
+    <div class="visitor-counter">
+      <div class="visitor-heading">
+        ◉ GLOBAL VISITOR NETWORK
+      </div>
+
+      <div class="visitor-number" id="visitorCount" aria-live="polite">
+        --------
+      </div>
+
+      <div class="visitor-caption">
+        TOTAL PAGE VIEWS
+      </div>
+
+      <div class="visitor-status" id="visitorStatus" role="status">
+        CONNECTING TO NETWORK...
+      </div>
+    </div>
+
+  </div>
+
+  <div class="terminal" id="terminal">
+
+    <div class="termhead">
+      CYBER TERMINAL // ACCESS GRANTED
+    </div>
+
+    <div id="output" role="log" aria-live="polite">Welcome, user.
+Type HELP to see available commands.</div>
+
+    <form class="termline" id="termform">
+      <span>root@cyber:~$</span>
+
+      <input
+        id="command"
+        autocomplete="off"
+        placeholder="Enter command..."
+        aria-label="Terminal command"
+      >
+
+      <button type="submit">RUN</button>
+    </form>
+
+  </div>
+
+</main>
+
+<section class="section">
+
+  <h2>🌍 GLOBAL NETWORK</h2>
+
+  <div class="globe-wrap" aria-hidden="true">
+    <div class="orbit"></div>
+    <div class="globe"></div>
+  </div>
+
+  <div class="subtitle">
+    EARTH // CONNECTED TO THE FUTURE
+  </div>
+
+  <div class="world">
+
+    <div class="worldbox">
+      <strong>🇮🇳 KOLKATA</strong>
+      <span id="kolkata">--:--:--</span>
+    </div>
+
+    <div class="worldbox">
+      <strong>🇯🇵 TOKYO</strong>
+      <span id="tokyo">--:--:--</span>
+    </div>
+
+    <div class="worldbox">
+      <strong>🇬🇧 LONDON</strong>
+      <span id="london">--:--:--</span>
+    </div>
+
+    <div class="worldbox">
+      <strong>🇺🇸 NEW YORK</strong>
+      <span id="newyork">--:--:--</span>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <h2>2027 // FUTURE LOADING</h2>
+
+  <div class="subtitle">
+    DREAM BIGGER. BUILD BETTER. GO BEYOND.
+  </div>
+
+</section>
+
+<footer>
+  MADE WITH ⚡ BY SUPRATEEM-UX
+  <br><br>
+  CYBERNET SYSTEMS // ENDLESS POSSIBILITIES
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ERROR MONITORING */
+
+window.addEventListener("error", event => {
+  console.error(
+    "[CYBER 2027] JAVASCRIPT ERROR:",
+    event.message,
+    "File:", event.filename,
+    "Line:", event.lineno,
+    "Column:", event.colno
+  );
+});
+
+window.addEventListener("unhandledrejection", event => {
+  console.error("[CYBER 2027] PROMISE ERROR:", event.reason);
+});
+
+console.info("[CYBER 2027] Error monitoring initialized.");
+
+/* ELEMENTS AND STATE */
+
+const $ = id => document.getElementById(id);
+
+const stars = $("stars");
+const rain = $("rain");
+const fx = $("fireworks");
+const trail = $("trail");
+
+const terminal = $("terminal");
+const output = $("output");
+const command = $("command");
+
+const reducedMotionQuery =
+  window.matchMedia("(prefers-reduced-motion: reduce)");
+
+let reducedMotion = reducedMotionQuery.matches;
+
+let W = 0;
+let H = 0;
+let dpr = 1;
+
+let particles = [];
+let starsList = [];
+let drops = [];
+let trails = [];
+
+let raining = false;
+let activeCyan = "#00eaff";
+
+let animationFrameIds = new Set();
+let intervals = new Set();
+let timeouts = new Set();
+
+let quoteTimer = null;
+let pageActive = true;
+
+function trackedTimeout(callback, delay) {
+  const id = setTimeout(() => {
+    timeouts.delete(id);
+    if (pageActive) callback();
+  }, delay);
+
+  timeouts.add(id);
+  return id;
+}
+
+function trackedInterval(callback, delay) {
+  const id = setInterval(() => {
+    if (pageActive && !document.hidden) callback();
+  }, delay);
+
+  intervals.add(id);
+  return id;
+}
+
+function showToast(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.style.opacity = "1";
+
+  if (showToast.timer !== undefined) {
+    clearTimeout(showToast.timer);
+    timeouts.delete(showToast.timer);
+  }
+
+  showToast.timer = trackedTimeout(() => {
+    toast.style.opacity = "0";
+  }, 2500);
+}
+
+function getContext(canvas) {
+  try {
+    return canvas.getContext("2d");
+  } catch (error) {
+    console.error("[CYBER 2027] Canvas context unavailable:", error);
+    return null;
+  }
+}
+
+const sc = getContext(stars);
+const rc = getContext(rain);
+const fc = getContext(fx);
+const tc = getContext(trail);
+
+const canvasSupported = Boolean(sc && rc && fc && tc);
+
+if (!canvasSupported) {
+  console.warn("[CYBER 2027] Canvas effects unavailable.");
+}
+
+/* CITY SKYLINE */
+
+const city = document.createElement("div");
+
+city.id = "city";
+city.setAttribute("aria-hidden", "true");
+
+for (let i = 0; i < 20; i++) {
+  const building = document.createElement("div");
+
+  building.className = "building";
+  building.style.height = `${20 + Math.random() * 75}%`;
+
+  const windows = document.createElement("div");
+  windows.className = "building-windows";
+
+  building.appendChild(windows);
+  city.appendChild(building);
+}
+
+document.body.appendChild(city);
+
+/* CANVAS SIZE */
+
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  W = window.innerWidth;
+  H = window.innerHeight;
+
+  [stars, rain, fx, trail].forEach(canvas => {
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+
+    const context = getContext(canvas);
+
+    if (context) {
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  });
+
+  drops = Array.from(
+    { length:Math.ceil(W / 13) },
+    () => Math.random() * H
+  );
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+/* ANIMATION CONTROL */
+
+function requestLoop(callback) {
+  const id = requestAnimationFrame(() => {
+    animationFrameIds.delete(id);
+
+    if (pageActive && !reducedMotion && !document.hidden) {
+      callback();
+    }
+  });
+
+  animationFrameIds.add(id);
+}
+
+function clearCanvasAnimations() {
+  animationFrameIds.forEach(cancelAnimationFrame);
+  animationFrameIds.clear();
+
+  [sc, rc, fc, tc].forEach(context => {
+    if (context) context.clearRect(0, 0, W, H);
+  });
+}
+
+function startCanvasAnimations() {
+  if (!canvasSupported || reducedMotion || !pageActive) return;
+  if (document.hidden) return;
+
+  drawStars();
+  drawRain();
+  animateFireworks();
+  drawTrail();
+}
+
+/* STARFIELD */
+
+for (let i = 0; i < 160; i++) {
+  starsList.push({
+    x:Math.random(),
+    y:Math.random(),
+    r:Math.random() * 1.8 + .3,
+    a:Math.random() * 6
+  });
+}
+
+function drawStars() {
+  if (!sc || reducedMotion || !pageActive) return;
+
+  sc.clearRect(0, 0, W, H);
+
+  for (const s of starsList) {
+    s.a += .025;
+
+    sc.globalAlpha = .3 + .7 * Math.abs(Math.sin(s.a));
+    sc.fillStyle = "#bcefff";
+
+    sc.beginPath();
+    sc.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+    sc.fill();
+  }
+
+  sc.globalAlpha = 1;
+  requestLoop(drawStars);
+}
+
+/* MATRIX RAIN */
+
+function drawRain() {
+  if (!rc || reducedMotion || !pageActive) return;
+
+  rc.clearRect(0, 0, W, H);
+
+  if (raining) {
+    rc.fillStyle = activeCyan;
+    rc.font = "14px monospace";
+
+    drops.forEach((y, i) => {
+      rc.fillText(Math.random() > .5 ? "1" : "0", i * 13, y);
+
+      drops[i] += 7;
+
+      if (drops[i] > H && Math.random() > .96) {
+        drops[i] = 0;
+      }
+    });
+  }
+
+  requestLoop(drawRain);
+}
+
+$("rainbtn").addEventListener("click", () => {
+  raining = !raining;
+
+  $("rainbtn").textContent =
+    raining ? "🌧️ RAIN ON" : "🌧️ RAIN";
+
+  $("rainbtn").setAttribute("aria-pressed", String(raining));
+
+  if (reducedMotion && raining && rc) {
+    rc.clearRect(0, 0, W, H);
+    showToast("RAIN PAUSED BY REDUCED-MOTION SETTINGS");
+  } else {
+    showToast(raining ? "DIGITAL RAIN ACTIVATED" : "RAIN DEACTIVATED");
+  }
+});
+
+/* FIREWORKS */
+
+function burst(x, y) {
+  if (reducedMotion) return;
+
+  const colors = [
+    activeCyan,
+    getComputedStyle(document.body).getPropertyValue("--pink").trim() || "#ff00d4",
+    "#ffffff",
+    getComputedStyle(document.body).getPropertyValue("--purple").trim() || "#a855ff",
+    "#ffe35b"
+  ];
+
+  for (let i = 0; i < 85; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 5 + 1;
+
+    particles.push({
+      x,
+      y,
+      dx:Math.cos(angle) * speed,
+      dy:Math.sin(angle) * speed,
+      life:85,
+      color:colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+}
+
+function celebrate() {
+  if (reducedMotion) {
+    showToast("FIREWORKS PAUSED BY REDUCED-MOTION SETTINGS");
+    return;
+  }
+
+  for (let i = 0; i < 10; i++) {
+    trackedTimeout(() => {
+      burst(Math.random() * W, Math.random() * H * .65);
+    }, i * 180);
+  }
+
+  soundEffect("boom");
+  showToast("CELEBRATION INITIATED!");
+}
+
+function animateFireworks() {
+  if (!fc || reducedMotion || !pageActive) return;
+
+  fc.clearRect(0, 0, W, H);
+
+  for (const p of particles) {
+    fc.globalAlpha = p.life / 85;
+    fc.fillStyle = p.color;
+    fc.shadowBlur = 15;
+    fc.shadowColor = p.color;
+
+    fc.beginPath();
+    fc.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+    fc.fill();
+
+    p.x += p.dx;
+    p.y += p.dy;
+    p.dy += .035;
+    p.life--;
+  }
+
+  particles = particles.filter(p => p.life > 0);
+
+  fc.globalAlpha = 1;
+  fc.shadowBlur = 0;
+
+  requestLoop(animateFireworks);
+}
+
+/* POINTER TRAIL */
+
+window.addEventListener("pointermove", event => {
+  if (reducedMotion) return;
+
+  trails.push({
+    x:event.clientX,
+    y:event.clientY,
+    life:22
+  });
+
+  if (trails.length > 120) trails.shift();
+});
+
+function drawTrail() {
+  if (!tc || reducedMotion || !pageActive) return;
+
+  tc.clearRect(0, 0, W, H);
+
+  for (const p of trails) {
+    tc.globalAlpha = p.life / 22;
+    tc.fillStyle = activeCyan;
+    tc.shadowBlur = 15;
+    tc.shadowColor = activeCyan;
+
+    tc.beginPath();
+    tc.arc(p.x, p.y, 3, 0, Math.PI * 2);
+    tc.fill();
+
+    p.life--;
+  }
+
+  trails = trails.filter(p => p.life > 0);
+
+  tc.globalAlpha = 1;
+  tc.shadowBlur = 0;
+
+  requestLoop(drawTrail);
+}
+
+/* THEMES */
+
+const themes = ["cyber", "matrix", "galaxy", "neon"];
+let themeIndex = 0;
+
+function syncThemeColor() {
+  activeCyan =
+    getComputedStyle(document.body).getPropertyValue("--cyan").trim() || "#00eaff";
+}
+
+function setTheme(name) {
+  if (!themes.includes(name)) {
+    console.warn("[CYBER 2027] Unknown theme:", name);
+    return;
+  }
+
+  document.body.classList.remove("matrix", "galaxy", "neon");
+
+  if (name !== "cyber") {
+    document.body.classList.add(name);
+  }
+
+  themeIndex = themes.indexOf(name);
+  syncThemeColor();
+
+  showToast("THEME: " + name.toUpperCase());
+  console.info("[CYBER 2027] Theme changed:", name);
+}
+
+syncThemeColor();
+
+$("theme").addEventListener("click", () => {
+  themeIndex = (themeIndex + 1) % themes.length;
+  setTheme(themes[themeIndex]);
+});
+
+/* QUOTES */
+
+const quotes = [
+  ["The future belongs to those who dare to create it.","THE NEXT GENERATION"],
+  ["Dream in pixels. Build in reality.","CREATE YOUR FUTURE"],
+  ["Your only limit is the one you refuse to challenge.","KEEP MOVING"],
+  ["Great things begin with one brave decision.","START TODAY"],
+  ["Don't wait for the future. Build it.","BE THE CHANGE"],
+  ["Every new chapter is a chance to rewrite your story.","2027"],
+  ["Think beyond the possible. Create beyond the ordinary.","BE UNSTOPPABLE"],
+  ["The universe is vast. Your possibilities are bigger.","EXPLORE"],
+  ["Somewhere between dreams and reality, the future begins.","BEYOND REALITY"],
+  ["Let the stars remind you how much possibility exists.","KEEP EXPLORING"]
+];
+
+let qi = 0;
+
+function nextQuote() {
+  qi = (qi + 1) % quotes.length;
+
+  const quote = $("quote");
+  quote.style.opacity = "0";
+
+  if (quoteTimer !== null) {
+    clearTimeout(quoteTimer);
+    timeouts.delete(quoteTimer);
+  }
+
+  quoteTimer = trackedTimeout(() => {
+    quote.textContent = '"' + quotes[qi][0] + '"';
+    $("author").textContent = "— " + quotes[qi][1];
+    quote.style.opacity = "1";
+    quoteTimer = null;
+  }, reducedMotion ? 0 : 300);
+}
+
+trackedInterval(nextQuote, 11000);
+
+/* WORLD CLOCKS AND COUNTDOWN */
+
+const zones = {
+  kolkata:"Asia/Kolkata",
+  tokyo:"Asia/Tokyo",
+  london:"Europe/London",
+  newyork:"America/New_York"
+};
+
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  timeZone:"Asia/Kolkata",
+  day:"2-digit",
+  month:"short"
+});
+
+const yearFormat = new Intl.DateTimeFormat("en-US", {
+  timeZone:"Asia/Kolkata",
+  year:"numeric"
+});
+
+function updateClocks() {
+  const now = new Date();
+
+  $("clock").textContent = now.toLocaleTimeString("en-IN", {
+    timeZone:"Asia/Kolkata",
+    hour12:false
+  });
+
+  $("date").textContent = dateFormat.format(now).toUpperCase();
+
+  const kolkataYear = Number(yearFormat.format(now));
+
+  const nextNewYearKolkata =
+    Date.UTC(kolkataYear + 1, 0, 1) - (330 * 60 * 1000);
+
+  const daysRemaining = Math.max(
+    0,
+    Math.ceil((nextNewYearKolkata - now.getTime()) / 86400000)
+  );
+
+  $("countdown").textContent = daysRemaining;
+  $("countdownLabel").textContent = "DAYS TO " + (kolkataYear + 1);
+
+  for (const [id, zone] of Object.entries(zones)) {
+    $(id).textContent = now.toLocaleTimeString("en-GB", {
+      timeZone:zone,
+      hour12:false
+    });
+  }
+}
+
+updateClocks();
+trackedInterval(updateClocks, 1000);
+
+/* GLOBAL VISITOR COUNTER
+   Uses CounterAPI's documented JSONP callback method.
+   Fixed namespace and key keep the counter consistent.
+*/
+
+const COUNTER_NAMESPACE = "suprateem-ux.github.io";
+const COUNTER_KEY = "cyber2027-total-views";
+const COUNTER_TIMEOUT = 12000;
+
+let counterScript = null;
+let counterTimeout = null;
+let counterFinished = false;
+
+function finishCounter(value, errorMessage) {
+  if (counterFinished) return;
+  counterFinished = true;
+
+  if (counterTimeout !== null) {
+    clearTimeout(counterTimeout);
+    counterTimeout = null;
+  }
+
+  if (counterScript) {
+    counterScript.remove();
+    counterScript = null;
+  }
+
+  if (Number.isFinite(Number(value))) {
+    $("visitorCount").textContent =
+      Number(value).toLocaleString("en-US");
+
+    $("visitorStatus").textContent = "● NETWORK ONLINE";
+
+    console.info(
+      "[CYBER 2027] Visitor counter successfully loaded:",
+      value
+    );
+
+  } else {
+    $("visitorCount").textContent = "OFFLINE";
+    $("visitorStatus").textContent =
+      errorMessage || "COUNTER CONNECTION FAILED";
+
+    console.error(
+      "[CYBER 2027] Visitor counter failed:",
+      errorMessage || "Invalid response"
+    );
+  }
+}
+
+/*
+  CounterAPI documents JSONP using a callback query parameter.
+  The callback must be globally accessible to the returned script.
+*/
+
+window.cyber2027CounterCallback = function(data) {
+  if (!data || !Number.isFinite(Number(data.value))) {
+    finishCounter(null, "INVALID COUNTER RESPONSE");
+    return;
+  }
+
+  finishCounter(data.value);
+};
+
+function updateVisitorCounter() {
+  const status = $("visitorStatus");
+
+  status.textContent = "CONNECTING TO NETWORK...";
+
+  const callbackName = "cyber2027CounterCallback";
+
+  const endpoint =
+    "https://counterapi.com/api/" +
+    encodeURIComponent(COUNTER_NAMESPACE) +
+    "/view/" +
+    encodeURIComponent(COUNTER_KEY) +
+    "?callback=" +
+    encodeURIComponent(callbackName) +
+    "&_=" +
+    Date.now();
+
+  counterFinished = false;
+
+  counterScript = document.createElement("script");
+  counterScript.async = true;
+  counterScript.src = endpoint;
+
+  counterScript.onerror = () => {
+    finishCounter(null, "COUNTER CONNECTION FAILED");
+  };
+
+  counterTimeout = setTimeout(() => {
+    finishCounter(null, "CONNECTION TIMED OUT");
+  }, COUNTER_TIMEOUT);
+
+  document.head.appendChild(counterScript);
+
+  console.info("[CYBER 2027] Visitor counter request started.");
+}
+
+updateVisitorCounter();
+
+/* SOUND ENGINE */
+
+let audio = null;
+let master = null;
+let soundOn = false;
+let musicTimer = null;
+
+async function setupAudio() {
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) {
+    showToast("AUDIO NOT SUPPORTED");
+    return false;
+  }
+
+  if (!audio) {
+    audio = new AudioContextClass();
+
+    master = audio.createGain();
+    master.gain.value = 0.0001;
+    master.connect(audio.destination);
+  }
+
+  if (audio.state === "suspended") {
+    try {
+      await audio.resume();
+    } catch (error) {
+      console.warn("[CYBER 2027] Audio resume failed:", error);
+    }
+  }
+
+  return audio.state === "running";
+}
+
+function tone(freq, duration, type = "sine", volume = 0.1) {
+  if (!audio || !master || !soundOn || audio.state !== "running") return;
+
+  const now = audio.currentTime;
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+
+  oscillator.type = type;
+  oscillator.frequency.setValueAtTime(freq, now);
+
+  gain.gain.setValueAtTime(Math.max(0.0001, volume), now);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+  oscillator.connect(gain);
+  gain.connect(master);
+
+  oscillator.start(now);
+  oscillator.stop(now + duration + 0.02);
+}
+
+function soundEffect(type) {
+  if (!soundOn) return;
+
+  if (type === "boom") {
+    tone(70, 0.4, "sawtooth", 0.2);
+
+    trackedTimeout(() => {
+      tone(120, 0.3, "triangle", 0.12);
+    }, 100);
+  } else {
+    tone(520, 0.2, "sine", 0.12);
+  }
+}
+
+function startMusic() {
+  const notes = [130.81,164.81,196,246.94,196,164.81];
+  let i = 0;
+
+  if (musicTimer !== null) {
+    clearInterval(musicTimer);
+    intervals.delete(musicTimer);
+  }
+
+  musicTimer = trackedInterval(() => {
+    if (!soundOn || audio?.state !== "running") return;
+
+    tone(notes[i % notes.length], 0.8, "triangle", 0.08);
+    tone(notes[(i + 2) % notes.length] * 2, 0.5, "sine", 0.035);
+
+    i++;
+  }, 550);
+}
+
+$("sound").addEventListener("click", async () => {
+  try {
+    const ready = await setupAudio();
+
+    if (!ready) {
+      showToast("TAP AGAIN TO ENABLE AUDIO");
+      return;
+    }
+
+    soundOn = !soundOn;
+    const now = audio.currentTime;
+
+    if (soundOn) {
+      master.gain.cancelScheduledValues(now);
+      master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), now);
+      master.gain.setTargetAtTime(0.25, now, 0.08);
+
+      startMusic();
+
+      $("sound").textContent = "🔊 SOUND ON";
+      $("sound").setAttribute("aria-pressed", "true");
+
+      soundEffect("click");
+      showToast("SOUND ON");
+
+    } else {
+      master.gain.cancelScheduledValues(now);
+      master.gain.setTargetAtTime(0.0001, now, 0.08);
+
+      if (musicTimer !== null) {
+        clearInterval(musicTimer);
+        intervals.delete(musicTimer);
+        musicTimer = null;
+      }
+
+      $("sound").textContent = "🔇 SOUND";
+      $("sound").setAttribute("aria-pressed", "false");
+
+      showToast("SOUND OFF");
+    }
+
+  } catch (error) {
+    console.error("[CYBER 2027] Audio error:", error);
+    showToast("AUDIO BLOCKED BY BROWSER");
+  }
+});
+
+/* FULLSCREEN */
+
+$("fullscreen").addEventListener("click", async () => {
+  try {
+    if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) {
+      showToast("FULLSCREEN NOT SUPPORTED");
+      return;
+    }
+
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+
+  } catch (error) {
+    console.error("[CYBER 2027] Fullscreen error:", error);
+    showToast("FULLSCREEN NOT AVAILABLE");
+  }
+});
+
+document.addEventListener("fullscreenchange", () => {
+  $("fullscreen").textContent =
+    document.fullscreenElement ? "⛶ EXIT FULLSCREEN" : "⛶ FULLSCREEN";
+});
+
+/* TERMINAL */
+
+function toggleTerminal() {
+  terminal.classList.toggle("open");
+
+  if (terminal.classList.contains("open")) {
+    command.focus();
+  }
+}
+
+function print(message) {
+  output.textContent += "\n" + message;
+  output.scrollTop = output.scrollHeight;
+}
+
+function runCommand(rawCommand) {
+  const cmd = String(rawCommand).trim().toUpperCase();
+
+  if (!cmd) return;
+
+  print("root@cyber:~$ " + cmd);
+
+  const commands = {
+    HELP:"AVAILABLE COMMANDS:\nHELP, ABOUT, LAUNCH, MATRIX, GALAXY,\nNEON, CYBER, SECRET, CLEAR, TIME",
+    ABOUT:"CYBERNET 2027\nCREATED BY SUPRATEEM-UX",
+    LAUNCH:"FUTURE LAUNCH INITIATED!",
+    MATRIX:"ENTERING THE MATRIX...",
+    GALAXY:"GALAXY MODE ACTIVATED.",
+    NEON:"NEON MODE ACTIVATED.",
+    CYBER:"WELCOME TO CYBER 2027.",
+    SECRET:"⚡ SECRET ACCESS GRANTED!",
+    TIME:"KOLKATA TIME: " + new Date().toLocaleTimeString("en-IN", {
+      timeZone:"Asia/Kolkata",
+      hour12:false
+    })
+  };
+
+  if (cmd === "CLEAR") {
+    output.textContent = "Terminal cleared.\nType HELP for commands.";
+    console.info("[CYBER 2027] Terminal cleared.");
+    return;
+  }
+
+  if (!Object.prototype.hasOwnProperty.call(commands, cmd)) {
+    print("ERROR: COMMAND NOT FOUND. TYPE HELP.");
+    console.warn("[CYBER 2027] Unknown command:", cmd);
+    return;
+  }
+
+  print(commands[cmd]);
+  console.info("[CYBER 2027] Command executed:", cmd);
+
+  if (["MATRIX","GALAXY","NEON","CYBER"].includes(cmd)) {
+    setTheme(cmd.toLowerCase());
+  }
+
+  if (cmd === "LAUNCH") celebrate();
+
+  if (cmd === "SECRET") {
+    showToast("⚡ SECRET UNLOCKED!");
+    celebrate();
+  }
+}
+
+$("termform").addEventListener("submit", event => {
+  event.preventDefault();
+  runCommand(command.value);
+  command.value = "";
+});
+
+$("fireworksBtn").addEventListener("click", celebrate);
+$("quoteBtn").addEventListener("click", nextQuote);
+$("terminalBtn").addEventListener("click", toggleTerminal);
+
+$("exploreBtn").addEventListener("click", () => {
+  document.querySelector(".section").scrollIntoView({
+    behavior:reducedMotion ? "auto" : "smooth"
+  });
+
+  showToast("WELCOME TO THE FUTURE!");
+});
+
+/* PUBLIC CONSOLE HELPERS */
+
+window.toggleTerminal = toggleTerminal;
+window.runCommand = runCommand;
+window.celebrate = celebrate;
+window.nextQuote = nextQuote;
+window.showToast = showToast;
+
+/* REDUCED MOTION */
+
+function handleMotionPreference() {
+  reducedMotion = reducedMotionQuery.matches;
+
+  if (reducedMotion) {
+    clearCanvasAnimations();
+    particles = [];
+    trails = [];
+
+    if (rc) rc.clearRect(0, 0, W, H);
+
+    console.info("[CYBER 2027] Reduced-motion mode enabled.");
+
+  } else {
+    startCanvasAnimations();
+    console.info("[CYBER 2027] Reduced-motion mode disabled.");
+  }
+}
+
+if (reducedMotionQuery.addEventListener) {
+  reducedMotionQuery.addEventListener("change", handleMotionPreference);
+} else if (reducedMotionQuery.addListener) {
+  reducedMotionQuery.addListener(handleMotionPreference);
+}
+
+if (!reducedMotion) startCanvasAnimations();
+
+/* INTRO SCREEN */
+
+function hideIntro() {
+  const intro = $("intro");
+
+  if (!intro || intro.dataset.hidden === "true") return;
+
+  intro.dataset.hidden = "true";
+  intro.style.opacity = "0";
+  intro.style.visibility = "hidden";
+  intro.style.pointerEvents = "none";
+
+  trackedTimeout(() => intro.remove(), 1500);
+}
+
+trackedTimeout(hideIntro, 2700);
+
+window.addEventListener("load", () => {
+  trackedTimeout(hideIntro, 300);
+}, { once:true });
+
+/* VISIBILITY AND CLEANUP */
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    clearCanvasAnimations();
+  } else if (!reducedMotion) {
+    startCanvasAnimations();
+  }
+});
+
+window.addEventListener("pagehide", () => {
+  pageActive = false;
+
+  clearCanvasAnimations();
+
+  intervals.forEach(clearInterval);
+  intervals.clear();
+
+  timeouts.forEach(clearTimeout);
+  timeouts.clear();
+
+  if (quoteTimer !== null) clearTimeout(quoteTimer);
+
+  if (counterTimeout !== null) {
+    clearTimeout(counterTimeout);
+    counterTimeout = null;
+  }
+
+  if (counterScript) {
+    counterScript.remove();
+    counterScript = null;
+  }
+
+  if (audio && audio.state !== "closed") {
+    audio.close().catch(error => {
+      console.warn("[CYBER 2027] Audio cleanup:", error);
+    });
+  }
+
+}, { once:true });
+
+/* STARTUP DIAGNOSTICS */
+
+console.log(
+  "%c⚡ CYBER 2027 SYSTEM ONLINE",
+  "color:#00eaff;font-size:20px;font-weight:bold"
+);
+
+console.log(
+  "%cCREATED BY SUPRATEEM-UX",
+  "color:#ff00d4;font-size:14px;font-weight:bold"
+);
+
+console.info("[CYBER 2027] Canvas support:", canvasSupported);
+console.info("[CYBER 2027] World clocks initialized.");
+console.info("[CYBER 2027] Sound engine initialized.");
+console.info("[CYBER 2027] Theme engine initialized.");
+console.info("[CYBER 2027] Terminal initialized.");
+console.info("[CYBER 2027] Reduced-motion preference:", reducedMotion);
+console.info("[CYBER 2027] Dual orbital discs initialized.");
+console.info("[CYBER 2027] Global visitor counter initialized.");
+
+showToast("WELCOME TO CYBER 2027");
+
+</script>
+</body>
+</html>
